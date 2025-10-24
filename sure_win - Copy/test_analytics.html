@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analytics Dashboard Test</title>
+    <link rel="stylesheet" href="Assets/css/Analytics.css">
+    <script src="https://kit.fontawesome.com/aa6d55bc68.js" crossorigin="anonymous"></script>
+    <script type="text/javascript" src="https://www.gstatic.com/charts/loader.js"></script>
+</head>
+<body>
+    <div class="analytics-container">
+        <!-- Analytics Header -->
+        <div class="analytics-header">
+            <div class="analytics-title">
+                <h1><i class="fa-solid fa-chart-line"></i> Analytics Dashboard</h1>
+                <p>Comprehensive insights and metrics for the Navotas Police Jail Management System</p>
+            </div>
+            <div class="analytics-filters">
+                <div class="filter-group">
+                    <label for="dateRange">Date Range:</label>
+                    <select id="dateRange" class="filter-select">
+                        <option value="today">Today</option>
+                        <option value="week" selected>This Week</option>
+                        <option value="month">This Month</option>
+                        <option value="quarter">This Quarter</option>
+                        <option value="year">This Year</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="categoryFilter">Category:</label>
+                    <select id="categoryFilter" class="filter-select">
+                        <option value="all" selected>All Categories</option>
+                        <option value="bookings">Bookings</option>
+                        <option value="inmates">Inmates</option>
+                        <option value="visitors">Visitors</option>
+                        <option value="events">Events</option>
+                        <option value="staff">Staff</option>
+                    </select>
+                </div>
+                <button class="refresh-btn" onclick="refreshAnalytics()">
+                    <i class="fa-solid fa-refresh"></i> Refresh
+                </button>
+            </div>
+        </div>
+
+        <!-- Key Metrics Cards -->
+        <div class="metrics-grid">
+            <div class="metric-card primary">
+                <div class="metric-icon">
+                    <i class="fa-solid fa-user-injured"></i>
+                </div>
+                <div class="metric-content">
+                    <h3>1,247</h3>
+                    <p>Total Inmates</p>
+                    <span class="metric-change positive">+12 today</span>
+                </div>
+            </div>
+
+            <div class="metric-card secondary">
+                <div class="metric-icon">
+                    <i class="fa-solid fa-calendar-check"></i>
+                </div>
+                <div class="metric-content">
+                    <h3>3,456</h3>
+                    <p>Total Bookings</p>
+                    <span class="metric-change positive">+8 today</span>
+                </div>
+            </div>
+
+            <div class="metric-card success">
+                <div class="metric-icon">
+                    <i class="fa-solid fa-user-friends"></i>
+                </div>
+                <div class="metric-content">
+                    <h3>2,891</h3>
+                    <p>Total Visitors</p>
+                    <span class="metric-change positive">+23 today</span>
+                </div>
+            </div>
+
+            <div class="metric-card warning">
+                <div class="metric-icon">
+                    <i class="fa-solid fa-city"></i>
+                </div>
+                <div class="metric-content">
+                    <h3>156</h3>
+                    <p>Total Cells</p>
+                    <span class="metric-change">78.5% occupied</span>
+                </div>
+            </div>
+
+            <div class="metric-card info">
+                <div class="metric-icon">
+                    <i class="fa-solid fa-calendar-days"></i>
+                </div>
+                <div class="metric-content">
+                    <h3>89</h3>
+                    <p>Total Events</p>
+                    <span class="metric-change positive">5 upcoming</span>
+                </div>
+            </div>
+
+            <div class="metric-card dark">
+                <div class="metric-icon">
+                    <i class="fa-solid fa-user-tie"></i>
+                </div>
+                <div class="metric-content">
+                    <h3>234</h3>
+                    <p>Total Staff</p>
+                    <span class="metric-change">Active personnel</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Charts Section -->
+        <div class="charts-section">
+            <div class="chart-row">
+                <!-- Monthly Trends Chart -->
+                <div class="chart-container">
+                    <div class="chart-header">
+                        <h3><i class="fa-solid fa-chart-line"></i> Monthly Trends</h3>
+                        <p>Activity trends over the last 6 months</p>
+                    </div>
+                    <div id="monthlyTrendsChart" class="chart-content"></div>
+                </div>
+
+                <!-- Inmate Status Distribution -->
+                <div class="chart-container">
+                    <div class="chart-header">
+                        <h3><i class="fa-solid fa-chart-pie"></i> Inmate Status</h3>
+                        <p>Distribution of inmate statuses</p>
+                    </div>
+                    <div id="inmateStatusChart" class="chart-content"></div>
+                </div>
+            </div>
+
+            <div class="chart-row">
+                <!-- Cell Occupancy -->
+                <div class="chart-container">
+                    <div class="chart-header">
+                        <h3><i class="fa-solid fa-chart-bar"></i> Cell Occupancy</h3>
+                        <p>Current cell status distribution</p>
+                    </div>
+                    <div id="cellOccupancyChart" class="chart-content"></div>
+                </div>
+
+                <!-- Staff by Department -->
+                <div class="chart-container">
+                    <div class="chart-header">
+                        <h3><i class="fa-solid fa-users"></i> Staff by Department</h3>
+                        <p>Staff distribution across departments</p>
+                    </div>
+                    <div id="staffDepartmentChart" class="chart-content"></div>
+                </div>
+            </div>
+
+            <div class="chart-row">
+                <!-- Event Types -->
+                <div class="chart-container">
+                    <div class="chart-header">
+                        <h3><i class="fa-solid fa-calendar-alt"></i> Event Types</h3>
+                        <p>Distribution of event categories</p>
+                    </div>
+                    <div id="eventTypesChart" class="chart-content"></div>
+                </div>
+
+                <!-- Recent Activity Timeline -->
+                <div class="chart-container">
+                    <div class="chart-header">
+                        <h3><i class="fa-solid fa-clock"></i> Recent Activity</h3>
+                        <p>Latest system activities</p>
+                    </div>
+                    <div class="activity-timeline">
+                        <div class="activity-item">
+                            <div class="activity-icon">
+                                <i class="fa-solid fa-calendar-check"></i>
+                            </div>
+                            <div class="activity-content">
+                                <h4>New booking created</h4>
+                                <p>John Doe - Theft</p>
+                                <span class="activity-time">Dec 15, 2024 2:30 PM</span>
+                            </div>
+                        </div>
+                        <div class="activity-item">
+                            <div class="activity-icon">
+                                <i class="fa-solid fa-user-friends"></i>
+                            </div>
+                            <div class="activity-content">
+                                <h4>Visitor checked in</h4>
+                                <p>Jane Smith</p>
+                                <span class="activity-time">Dec 15, 2024 2:15 PM</span>
+                            </div>
+                        </div>
+                        <div class="activity-item">
+                            <div class="activity-icon">
+                                <i class="fa-solid fa-calendar-check"></i>
+                            </div>
+                            <div class="activity-content">
+                                <h4>New booking created</h4>
+                                <p>Mike Johnson - Assault</p>
+                                <span class="activity-time">Dec 15, 2024 1:45 PM</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Summary Statistics -->
+        <div class="summary-section">
+            <div class="summary-card">
+                <h3><i class="fa-solid fa-chart-area"></i> System Overview</h3>
+                <div class="summary-stats">
+                    <div class="stat-item">
+                        <span class="stat-label">Average Daily Bookings:</span>
+                        <span class="stat-value">12.5</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Cell Utilization Rate:</span>
+                        <span class="stat-value">78.5%</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Staff to Inmate Ratio:</span>
+                        <span class="stat-value">1:5.3</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Events This Month:</span>
+                        <span class="stat-value">15</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div id="analyticsLoading" class="loading-overlay" style="display: none;">
+        <div class="loading-spinner">
+            <i class="fa-solid fa-spinner fa-spin"></i>
+            <p>Loading analytics data...</p>
+        </div>
+    </div>
+
+    <script>
+        // Sample analytics data for testing
+        const analyticsData = {
+            monthlyTrends: [
+                { month: 'Jul 2024', inmates: 45, bookings: 67, visitors: 89 },
+                { month: 'Aug 2024', inmates: 52, bookings: 71, visitors: 95 },
+                { month: 'Sep 2024', inmates: 48, bookings: 63, visitors: 87 },
+                { month: 'Oct 2024', inmates: 55, bookings: 78, visitors: 102 },
+                { month: 'Nov 2024', inmates: 49, bookings: 69, visitors: 91 },
+                { month: 'Dec 2024', inmates: 58, bookings: 82, visitors: 108 }
+            ],
+            inmateStatus: [
+                { status_group: 'In Custody', count: 1247 },
+                { status_group: 'Released', count: 89 },
+                { status_group: 'Transferred', count: 23 }
+            ],
+            cellStatus: [
+                { status: 'Available', count: 34 },
+                { status: 'Full', count: 98 },
+                { status: 'Maintenance', count: 12 },
+                { status: 'Out of Service', count: 12 }
+            ],
+            staffByDept: [
+                { department: 'Security', count: 89 },
+                { department: 'Administration', count: 45 },
+                { department: 'Medical', count: 23 },
+                { department: 'Maintenance', count: 34 },
+                { department: 'Counseling', count: 43 }
+            ],
+            eventTypes: [
+                { event_type: 'Court Hearing', count: 25 },
+                { event_type: 'Medical Checkup', count: 18 },
+                { event_type: 'Program', count: 15 },
+                { event_type: 'Meeting', count: 12 },
+                { event_type: 'Training', count: 8 },
+                { event_type: 'Other', count: 11 }
+            ]
+        };
+
+        // Initialize charts when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeAnalyticsCharts();
+        });
+
+        function initializeAnalyticsCharts() {
+            // Load Google Charts
+            google.charts.load('current', {
+                'packages': ['corechart', 'line', 'bar']
+            });
+
+            google.charts.setOnLoadCallback(() => {
+                createCharts();
+            });
+        }
+
+        function createCharts() {
+            // Monthly Trends Chart
+            if (analyticsData.monthlyTrends.length > 0) {
+                const monthlyData = new google.visualization.DataTable();
+                monthlyData.addColumn('string', 'Month');
+                monthlyData.addColumn('number', 'Inmates');
+                monthlyData.addColumn('number', 'Bookings');
+                monthlyData.addColumn('number', 'Visitors');
+                
+                analyticsData.monthlyTrends.forEach(row => {
+                    monthlyData.addRow([row.month, row.inmates, row.bookings, row.visitors]);
+                });
+                
+                const monthlyOptions = {
+                    title: 'Monthly Activity Trends',
+                    hAxis: { title: 'Month' },
+                    vAxis: { title: 'Count' },
+                    series: {
+                        0: { color: '#e74c3c' },
+                        1: { color: '#3498db' },
+                        2: { color: '#2ecc71' }
+                    },
+                    legend: { position: 'top' }
+                };
+                
+                const monthlyChart = new google.visualization.LineChart(document.getElementById('monthlyTrendsChart'));
+                monthlyChart.draw(monthlyData, monthlyOptions);
+            }
+            
+            // Inmate Status Chart
+            if (analyticsData.inmateStatus.length > 0) {
+                const statusData = new google.visualization.DataTable();
+                statusData.addColumn('string', 'Status');
+                statusData.addColumn('number', 'Count');
+                
+                analyticsData.inmateStatus.forEach(row => {
+                    statusData.addRow([row.status_group, parseInt(row.count)]);
+                });
+                
+                const statusOptions = {
+                    title: 'Inmate Status Distribution',
+                    pieHole: 0.4,
+                    colors: ['#e74c3c', '#f39c12', '#3498db', '#2ecc71']
+                };
+                
+                const statusChart = new google.visualization.PieChart(document.getElementById('inmateStatusChart'));
+                statusChart.draw(statusData, statusOptions);
+            }
+            
+            // Cell Occupancy Chart
+            if (analyticsData.cellStatus.length > 0) {
+                const cellData = new google.visualization.DataTable();
+                cellData.addColumn('string', 'Status');
+                cellData.addColumn('number', 'Count');
+                
+                analyticsData.cellStatus.forEach(row => {
+                    cellData.addRow([row.status, parseInt(row.count)]);
+                });
+                
+                const cellOptions = {
+                    title: 'Cell Status Distribution',
+                    colors: ['#2ecc71', '#f39c12', '#e74c3c', '#95a5a6']
+                };
+                
+                const cellChart = new google.visualization.ColumnChart(document.getElementById('cellOccupancyChart'));
+                cellChart.draw(cellData, cellOptions);
+            }
+            
+            // Staff by Department Chart
+            if (analyticsData.staffByDept.length > 0) {
+                const staffData = new google.visualization.DataTable();
+                staffData.addColumn('string', 'Department');
+                staffData.addColumn('number', 'Count');
+                
+                analyticsData.staffByDept.forEach(row => {
+                    staffData.addRow([row.department, parseInt(row.count)]);
+                });
+                
+                const staffOptions = {
+                    title: 'Staff by Department',
+                    colors: ['#3498db', '#e74c3c', '#f39c12', '#2ecc71', '#9b59b6']
+                };
+                
+                const staffChart = new google.visualization.BarChart(document.getElementById('staffDepartmentChart'));
+                staffChart.draw(staffData, staffOptions);
+            }
+            
+            // Event Types Chart
+            if (analyticsData.eventTypes.length > 0) {
+                const eventData = new google.visualization.DataTable();
+                eventData.addColumn('string', 'Event Type');
+                eventData.addColumn('number', 'Count');
+                
+                analyticsData.eventTypes.forEach(row => {
+                    eventData.addRow([row.event_type, parseInt(row.count)]);
+                });
+                
+                const eventOptions = {
+                    title: 'Event Types Distribution',
+                    pieHole: 0.4,
+                    colors: ['#e74c3c', '#f39c12', '#3498db', '#2ecc71', '#9b59b6', '#1abc9c']
+                };
+                
+                const eventChart = new google.visualization.PieChart(document.getElementById('eventTypesChart'));
+                eventChart.draw(eventData, eventOptions);
+            }
+        }
+
+        function refreshAnalytics() {
+            const loadingOverlay = document.getElementById('analyticsLoading');
+            loadingOverlay.style.display = 'flex';
+            
+            // Simulate refresh
+            setTimeout(() => {
+                loadingOverlay.style.display = 'none';
+                // Show success message
+                showNotification('Analytics data refreshed successfully!', 'success');
+            }, 1500);
+        }
+
+        function showNotification(message, type = 'success') {
+            const notification = document.createElement('div');
+            notification.className = `analytics-notification ${type}`;
+            notification.innerHTML = `
+                <i class="fa-solid fa-${type === 'success' ? 'check-circle' : 'exclamation-circle'}"></i>
+                <span>${message}</span>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.classList.add('show');
+            }, 100);
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+                setTimeout(() => {
+                    document.body.removeChild(notification);
+                }, 300);
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
